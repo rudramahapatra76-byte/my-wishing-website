@@ -1,0 +1,899 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy Birthday, Sumit! 🐾🎂</title>
+  
+  <!-- Open Graph tags for nice previews when shared on WhatsApp/Social Media -->
+  <meta property="og:title" content="Happy Birthday, Sumit! 🐾🎂">
+  <meta property="og:description" content="A purr-fect birthday wish just for you, Sumit! Tap to open your surprise.">
+  <meta property="og:type" content="website">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka (Playful Headings) & Plus Jakarta Sans (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tone.js for gentle synthesized purr & birthday chime effects (no external audio URLs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFF9F2',
+            creamDark: '#F7EDE2',
+            blush: '#FAD2E1',
+            blushDeep: '#F2A6C0',
+            terracotta: '#E07A5F',
+            terracottaDark: '#C86246',
+            warmGold: '#F2CC8F',
+            goldAccent: '#E09F3E',
+            charcoal: '#3D3436',
+            charcoalSoft: '#6D5F62',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            'cozy': '0 12px 32px -6px rgba(61, 52, 54, 0.08), 0 4px 12px -2px rgba(224, 122, 95, 0.06)',
+            'pill': '0 6px 20px -4px rgba(224, 122, 95, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base setup & custom animations */
+    html, body {
+      overflow-x: hidden;
+      background-color: #FFF9F2;
+      color: #3D3436;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Subtle floating background pattern */
+    .bg-paw-pattern {
+      background-image: radial-gradient(#F2CC8F 1.5px, transparent 1.5px), radial-gradient(#FAD2E1 1.5px, #FFF9F2 1.5px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    /* Keyframe Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(14deg); }
+    }
+
+    @keyframes earWiggleLeft {
+      0%, 90%, 100% { transform: rotate(0deg); }
+      93% { transform: rotate(-10deg); }
+      96% { transform: rotate(4deg); }
+    }
+
+    @keyframes earWiggleRight {
+      0%, 90%, 100% { transform: rotate(0deg); }
+      93% { transform: rotate(10deg); }
+      96% { transform: rotate(-4deg); }
+    }
+
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+      25% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 0.92; }
+      50% { transform: scale(0.95, 1.06) rotate(-1deg); opacity: 1; }
+      75% { transform: scale(1.04, 0.97) rotate(3deg); opacity: 0.95; }
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.85; transform: translateY(0) scale(0.6); }
+      100% { opacity: 0; transform: translateY(-28px) scale(1.6); }
+    }
+
+    @keyframes purrVibrate {
+      0%, 100% { transform: translate(0, 0) scale(1.03); }
+      25% { transform: translate(-1.5px, 1px) scale(1.04); }
+      50% { transform: translate(1.5px, -1px) scale(1.03); }
+      75% { transform: translate(-1px, -1px) scale(1.04); }
+    }
+
+    @keyframes giftBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-10px) scale(1.04); }
+      60% { transform: translateY(-4px) scale(0.98); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.85) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-float { animation: floatSlow 4s ease-in-out infinite; }
+    .animate-tail { transform-origin: 145px 155px; animation: tailWag 2.4s ease-in-out infinite; }
+    .animate-ear-l { transform-origin: 65px 65px; animation: earWiggleLeft 5s ease-in-out infinite; }
+    .animate-ear-r { transform-origin: 135px 65px; animation: earWiggleRight 5s ease-in-out infinite; }
+    .animate-flame { transform-origin: 100px 42px; animation: flicker 1.1s ease-in-out infinite; }
+    .animate-smoke { animation: smokeRise 1.4s ease-out forwards; }
+    .animate-purr { animation: purrVibrate 0.15s linear infinite; }
+    .animate-gift { animation: giftBounce 2.2s ease-in-out infinite; }
+    .animate-pop-in { animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Custom Scrollbar for smoothness */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #FFF9F2; }
+    ::-webkit-scrollbar-thumb { background: #F2CC8F; border-radius: 999px; }
+  </style>
+</head>
+<body class="bg-paw-pattern font-sans antialiased selection:bg-blush selection:text-charcoal relative min-h-screen flex flex-col items-center">
+
+  <!-- Full-screen Interactive Particle Canvas (Paws, Hearts, Fish Treats, Sparkles) -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+  <!-- Floating Ambient Decorative Elements -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-45" aria-hidden="true">
+    <!-- Top Left Paw -->
+    <svg class="w-10 h-10 text-blushDeep absolute top-8 left-4 animate-float" style="animation-delay: 0s;" viewBox="0 0 64 64" fill="currentColor">
+      <ellipse cx="32" cy="42" rx="14" ry="11"/>
+      <circle cx="16" cy="26" r="6"/>
+      <circle cx="27" cy="18" r="6.5"/>
+      <circle cx="39" cy="18" r="6.5"/>
+      <circle cx="49" cy="26" r="6"/>
+    </svg>
+    <!-- Top Right Yarn Ball -->
+    <svg class="w-12 h-12 text-warmGold absolute top-14 right-5 animate-float" style="animation-delay: 1.2s;" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+      <circle cx="32" cy="32" r="20" fill="#FFF9F2"/>
+      <path d="M16 24 C28 18, 42 26, 48 38"/>
+      <path d="M14 34 C26 30, 38 38, 44 48"/>
+      <path d="M24 14 C20 28, 26 42, 36 50"/>
+      <path d="M48 44 C54 48, 58 42, 60 52"/>
+    </svg>
+    <!-- Bottom Left Heart -->
+    <svg class="w-8 h-8 text-terracotta/40 absolute bottom-24 left-6 animate-float" style="animation-delay: 0.7s;" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+  </div>
+
+  <!-- Main Mobile-First Container -->
+  <main class="relative z-10 w-full max-w-md mx-auto px-4 pt-6 pb-16 flex flex-col gap-6">
+
+    <!-- Top Mini Badge -->
+    <header class="flex items-center justify-between px-2">
+      <span class="inline-flex items-center gap-1.5 bg-white/90 backdrop-blur-sm border border-warmGold/60 text-charcoal text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-sm">
+        <span>🐾</span> Special Birthday Edition
+      </span>
+      <button id="sound-toggle" type="button" aria-label="Toggle cozy sounds" class="inline-flex items-center gap-1.5 bg-white/90 backdrop-blur-sm border border-blush text-charcoalSoft hover:text-terracotta text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm transition active:scale-95">
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label">Sound On</span>
+      </button>
+    </header>
+
+    <!-- 1. HERO SECTION: Cat Ears Card + Birthday Cat Illustration -->
+    <section class="relative pt-7">
+      <!-- Cute Cat Ears Protruding Above Card -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-12 flex justify-between px-4 pointer-events-none z-0" aria-hidden="true">
+        <!-- Left Ear -->
+        <svg class="w-16 h-14 animate-ear-l" viewBox="0 0 80 70" fill="none">
+          <path d="M10 65 L24 10 C26 4, 34 4, 38 10 L68 65 Z" fill="#FFFFFF" stroke="#FAD2E1" stroke-width="3"/>
+          <path d="M20 58 L29 22 C30 19, 34 19, 36 22 L56 58 Z" fill="#FAD2E1"/>
+        </svg>
+        <!-- Right Ear -->
+        <svg class="w-16 h-14 animate-ear-r" viewBox="0 0 80 70" fill="none">
+          <path d="M70 65 L56 10 C54 4, 46 4, 42 10 L12 65 Z" fill="#FFFFFF" stroke="#FAD2E1" stroke-width="3"/>
+          <path d="M60 58 L51 22 C50 19, 46 19, 44 22 L24 58 Z" fill="#FAD2E1"/>
+        </svg>
+      </div>
+
+      <!-- Main Hero Card -->
+      <div class="relative z-10 bg-white rounded-[2rem] p-6 sm:p-7 shadow-cozy border-2 border-blush/70 text-center overflow-hidden">
+        <!-- Subtle top warm gold accent bar -->
+        <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-blush via-warmGold to-terracotta"></div>
+
+        <!-- Interactive Birthday Kitten with Party Hat SVG -->
+        <div class="relative mx-auto w-48 h-44 flex items-center justify-center my-1">
+          <button id="pet-cat-area" type="button" aria-label="Tap to pet the birthday kitten" class="group relative w-full h-full flex items-center justify-center focus:outline-none cursor-pointer transition-transform active:scale-95">
+            <!-- Soft glowing aura behind kitten -->
+            <div class="absolute w-36 h-36 rounded-full bg-gradient-to-tr from-blush/50 via-warmGold/35 to-creamDark blur-md group-hover:scale-105 transition-transform"></div>
+            
+            <svg id="birthday-kitten-svg" class="w-44 h-44 relative z-10 overflow-visible" viewBox="0 0 200 190" fill="none">
+              <!-- Wagging Tail -->
+              <path class="animate-tail" d="M138 152 C165 148, 178 125, 168 110 C162 102, 152 108, 156 118 C160 128, 150 138, 134 140" stroke="#F2CC8F" stroke-width="11" stroke-linecap="round"/>
+              
+              <!-- Chubby Cat Body -->
+              <ellipse cx="100" cy="144" rx="44" ry="34" fill="#FFF4E6" stroke="#E8D5C4" stroke-width="2.5"/>
+              <!-- Belly Patch -->
+              <ellipse cx="100" cy="147" rx="26" ry="22" fill="#FFFFFF"/>
+              
+              <!-- Cute Front Paws -->
+              <ellipse cx="82" cy="171" rx="12" ry="8" fill="#FFFFFF" stroke="#E8D5C4" stroke-width="2"/>
+              <ellipse cx="118" cy="171" rx="12" ry="8" fill="#FFFFFF" stroke="#E8D5C4" stroke-width="2"/>
+              <!-- Tiny Pink Toe Beans -->
+              <circle cx="79" cy="171" r="1.8" fill="#F2A6C0"/>
+              <circle cx="82" cy="169.5" r="1.8" fill="#F2A6C0"/>
+              <circle cx="85" cy="171" r="1.8" fill="#F2A6C0"/>
+              <circle cx="115" cy="171" r="1.8" fill="#F2A6C0"/>
+              <circle cx="118" cy="169.5" r="1.8" fill="#F2A6C0"/>
+              <circle cx="121" cy="171" r="1.8" fill="#F2A6C0"/>
+
+              <!-- Cat Head -->
+              <ellipse cx="100" cy="96" rx="48" ry="40" fill="#FFF4E6" stroke="#E8D5C4" stroke-width="2.5"/>
+              
+              <!-- Ginger/Gold Tabby Forehead Stripes -->
+              <path d="M94 58 L96 68" stroke="#E09F3E" stroke-width="3" stroke-linecap="round"/>
+              <path d="M100 56 L100 70" stroke="#E09F3E" stroke-width="3" stroke-linecap="round"/>
+              <path d="M106 58 L104 68" stroke="#E09F3E" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Left Ear -->
+              <path d="M58 74 L52 38 L82 60 Z" fill="#FFF4E6" stroke="#E8D5C4" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M61 69 L57 46 L76 60 Z" fill="#FAD2E1"/>
+              
+              <!-- Right Ear -->
+              <path d="M142 74 L148 38 L118 60 Z" fill="#FFF4E6" stroke="#E8D5C4" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M139 69 L143 46 L124 60 Z" fill="#FAD2E1"/>
+
+              <!-- Festive Party Hat -->
+              <g transform="rotate(-6 100 56)">
+                <path d="M84 57 L100 14 L116 57 Z" fill="#E07A5F"/>
+                <!-- Party Hat Stripes -->
+                <path d="M88 46 L112 46" stroke="#F2CC8F" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M93 33 L107 33" stroke="#FAD2E1" stroke-width="3" stroke-linecap="round"/>
+                <!-- Hat Pom-Pom -->
+                <circle cx="100" cy="12" r="6" fill="#F2CC8F"/>
+                <circle cx="98" cy="10" r="2" fill="#FFFFFF" opacity="0.8"/>
+              </g>
+
+              <!-- Kitten Face: Eyes (Normal vs Happy Purr) -->
+              <g id="cat-eyes-open">
+                <circle cx="81" cy="94" r="6.5" fill="#3D3436"/>
+                <circle cx="79" cy="91.5" r="2.2" fill="#FFFFFF"/>
+                <circle cx="83" cy="95.5" r="1" fill="#FFFFFF"/>
+                
+                <circle cx="119" cy="94" r="6.5" fill="#3D3436"/>
+                <circle cx="117" cy="91.5" r="2.2" fill="#FFFFFF"/>
+                <circle cx="121" cy="95.5" r="1" fill="#FFFFFF"/>
+              </g>
+              <g id="cat-eyes-happy" class="hidden">
+                <path d="M73 95 Q81 86 89 95" stroke="#3D3436" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                <path d="M111 95 Q119 86 127 95" stroke="#3D3436" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              </g>
+
+              <!-- Rosy Blush Cheeks -->
+              <ellipse cx="69" cy="104" rx="7" ry="4.5" fill="#FAD2E1" opacity="0.85"/>
+              <ellipse cx="131" cy="104" rx="7" ry="4.5" fill="#FAD2E1" opacity="0.85"/>
+
+              <!-- Cute Pink Nose & ":3" Mouth -->
+              <path d="M96 101 L104 101 L100 105.5 Z" fill="#F2A6C0"/>
+              <path d="M91 108 Q95.5 113 100 108 Q104.5 113 109 108" stroke="#3D3436" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+
+              <!-- Whiskers -->
+              <line x1="42" y1="95" x2="62" y2="98" stroke="#C7B6A8" stroke-width="2" stroke-linecap="round"/>
+              <line x1="40" y1="103" x2="61" y2="103" stroke="#C7B6A8" stroke-width="2" stroke-linecap="round"/>
+              <line x1="158" y1="95" x2="138" y2="98" stroke="#C7B6A8" stroke-width="2" stroke-linecap="round"/>
+              <line x1="160" y1="103" x2="139" y2="103" stroke="#C7B6A8" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Purr Status Pill -->
+        <div class="mb-3">
+          <button id="pet-cat-btn" type="button" class="inline-flex items-center gap-2 bg-creamDark hover:bg-blush/50 text-charcoal font-semibold text-xs px-4 py-2 rounded-full border border-warmGold/60 transition active:scale-95">
+            <span id="purr-emoji">🐱</span>
+            <span id="purr-text">Tap kitten to give birthday head-pats!</span>
+          </button>
+        </div>
+
+        <!-- Main Heading -->
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-charcoal tracking-tight leading-tight">
+          Happy Birthday, <span class="text-terracotta relative inline-block">
+            Sumit!
+            <svg class="w-full h-2.5 text-warmGold absolute -bottom-1 left-0" viewBox="0 0 100 12" preserveAspectRatio="none">
+              <path d="M2 8 Q 50 1, 98 8" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </h1>
+        <p class="mt-2.5 text-sm sm:text-base text-charcoalSoft font-medium">
+          Sending you a whole litter of love, warm sunshine, and purr-fect vibes today! ✨
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE CAT-SHAPED BIRTHDAY CAKE SECTION -->
+    <section class="bg-white rounded-[2rem] p-6 shadow-cozy border border-warmGold/50 text-center">
+      <div class="flex items-center justify-center gap-2 mb-1">
+        <span class="text-lg">🕯️</span>
+        <h2 class="font-display text-xl font-bold text-charcoal">Make a Birthday Wish!</h2>
+      </div>
+      <p id="cake-instruction" class="text-xs sm:text-sm text-charcoalSoft mb-3">
+        Close your eyes, make a wish, and tap the candle to blow it out!
+      </p>
+
+      <!-- Interactive Cat Cake SVG -->
+      <div class="relative mx-auto w-56 h-48 flex items-center justify-center">
+        <button id="blow-candle-btn" type="button" aria-label="Tap to blow out the birthday candle" class="w-full h-full flex items-center justify-center focus:outline-none cursor-pointer transition-transform active:scale-95">
+          <svg class="w-52 h-44 overflow-visible" viewBox="0 0 220 190" fill="none">
+            <!-- Cake Plate -->
+            <ellipse cx="110" cy="168" rx="92" ry="14" fill="#F7EDE2" stroke="#E8D5C4" stroke-width="2"/>
+            <ellipse cx="110" cy="165" rx="78" ry="9" fill="#FFFFFF"/>
+
+            <!-- Candle Stick -->
+            <rect x="103" y="45" width="14" height="34" rx="5" fill="#FAD2E1" stroke="#F2A6C0" stroke-width="2"/>
+            <!-- Candle Stripes -->
+            <path d="M104 54 L116 50" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <path d="M104 65 L116 61" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <!-- Wick -->
+            <line x1="110" y1="45" x2="110" y2="38" stroke="#3D3436" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Animated Flame (Hidden when blown out) -->
+            <g id="candle-flame" class="animate-flame">
+              <ellipse cx="110" cy="26" rx="11" ry="15" fill="#F2CC8F" opacity="0.45"/>
+              <path d="M110 12 C118 22, 118 33, 110 36 C102 33, 102 22, 110 12 Z" fill="#E07A5F"/>
+              <path d="M110 19 C114 25, 114 32, 110 34 C106 32, 106 25, 110 19 Z" fill="#FFF3B0"/>
+            </g>
+
+            <!-- Smoke Puff (Shown when blown out) -->
+            <g id="candle-smoke" class="hidden">
+              <circle cx="110" cy="30" r="5" fill="#D6CCC2"/>
+              <circle cx="115" cy="22" r="7" fill="#E3D5CA"/>
+              <circle cx="106" cy="14" r="6" fill="#EDE0D4"/>
+            </g>
+
+            <!-- Cat Cake Ears -->
+            <path d="M56 102 L48 64 L84 86 Z" fill="#F2A6C0" stroke="#E07A5F" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M59 97 L54 72 L78 87 Z" fill="#FFF9F2"/>
+            
+            <path d="M164 102 L172 64 L136 86 Z" fill="#F2A6C0" stroke="#E07A5F" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M161 97 L166 72 L142 87 Z" fill="#FFF9F2"/>
+
+            <!-- Cat Cake Base Tier -->
+            <rect x="44" y="84" width="132" height="78" rx="32" fill="#FAD2E1" stroke="#F2A6C0" stroke-width="2.5"/>
+            
+            <!-- Creamy White Frosting Drip -->
+            <path d="M45 110 Q60 124 75 110 Q90 125 110 110 Q130 125 145 110 Q160 124 175 110 L175 104 C175 90, 160 84, 144 84 L76 84 C60 84, 45 90, 45 104 Z" fill="#FFFFFF"/>
+
+            <!-- Cute Sleeping Cat Face on the Cake -->
+            <path d="M82 132 Q88 138 94 132" stroke="#3D3436" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M126 132 Q132 138 138 132" stroke="#3D3436" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <polygon points="107,134 113,134 110,138" fill="#E07A5F"/>
+            <path d="M104 141 Q107 144 110 141 Q113 144 116 141" stroke="#3D3436" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+            <!-- Colorful Sprinkles -->
+            <rect x="68" y="95" width="7" height="3" rx="1.5" transform="rotate(25 68 95)" fill="#E07A5F"/>
+            <rect x="92" y="92" width="7" height="3" rx="1.5" transform="rotate(-15 92 92)" fill="#E09F3E"/>
+            <rect x="125" y="93" width="7" height="3" rx="1.5" transform="rotate(35 125 93)" fill="#E07A5F"/>
+            <rect x="148" y="96" width="7" height="3" rx="1.5" transform="rotate(-25 148 96)" fill="#81B29A"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Relight / Action Helper -->
+      <div class="mt-1">
+        <button id="relight-btn" type="button" class="hidden text-xs font-semibold text-terracotta hover:text-terracottaDark underline underline-offset-4 py-1 px-3">
+          ✨ Relight candle to wish again
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. HEARTWARMING & WITTY CAT BIRTHDAY QUOTE -->
+    <section class="relative bg-gradient-to-br from-creamDark via-white to-blush/30 rounded-[2rem] p-6 sm:p-7 shadow-cozy border border-blush">
+      <!-- Decorative Quote Icon -->
+      <div class="w-10 h-10 rounded-2xl bg-warmGold/40 text-terracotta flex items-center justify-center mb-3">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+        </svg>
+      </div>
+
+      <blockquote class="space-y-3">
+        <p class="font-display text-lg sm:text-xl font-semibold text-charcoal leading-relaxed">
+          “May your year ahead be filled with nine lives’ worth of happiness, sunbeams to nap in, zero hairballs of stress, and endless adventures worth pouncing on.”
+        </p>
+        <p class="text-sm text-charcoalSoft leading-relaxed">
+          To a friend who’s truly the <span class="font-bold text-terracotta">cat’s pajamas</span>—keep landing on your feet, chasing what makes you purr, and celebrating every little treat life brings. Have a <span class="font-semibold text-charcoal">purr-fect birthday, Sumit!</span> 🐾💛
+        </p>
+      </blockquote>
+
+      <!-- Tiny Paw Divider -->
+      <div class="mt-5 pt-4 border-t border-warmGold/40 flex items-center justify-between text-xs font-semibold text-charcoalSoft">
+        <span>With warmest wishes</span>
+        <span class="tracking-widest text-terracotta">🐾 🐾 🐾</span>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE BIRTHDAY GIFT BOX REVEAL -->
+    <section class="bg-white rounded-[2rem] p-6 shadow-cozy border-2 border-dashed border-warmGold text-center">
+      <div id="gift-closed-state">
+        <button id="open-gift-btn" type="button" class="group w-full flex flex-col items-center justify-center py-2 focus:outline-none cursor-pointer">
+          <!-- Custom SVG Gift Box with Cat Ears -->
+          <div class="w-28 h-28 flex items-center justify-center animate-gift">
+            <svg class="w-24 h-24 overflow-visible" viewBox="0 0 120 120" fill="none">
+              <!-- Box Shadow -->
+              <ellipse cx="60" cy="108" rx="38" ry="7" fill="#F7EDE2"/>
+              <!-- Box Base -->
+              <rect x="24" y="52" width="72" height="52" rx="12" fill="#FAD2E1" stroke="#F2A6C0" stroke-width="2.5"/>
+              <!-- Vertical Ribbon -->
+              <rect x="53" y="52" width="14" height="52" fill="#E07A5F"/>
+              <!-- Box Lid -->
+              <rect x="19" y="38" width="82" height="18" rx="8" fill="#FFF4E6" stroke="#E07A5F" stroke-width="2.5"/>
+              <rect x="53" y="38" width="14" height="18" fill="#E07A5F"/>
+              <!-- Ribbon Bow with Cat-Ear Loops -->
+              <path d="M60 38 C42 16, 26 26, 46 38 Z" fill="#E07A5F"/>
+              <path d="M60 38 C78 16, 94 26, 74 38 Z" fill="#E07A5F"/>
+              <circle cx="60" cy="36" r="6" fill="#F2CC8F"/>
+            </svg>
+          </div>
+          <span class="mt-2 inline-flex items-center gap-2 bg-terracotta group-hover:bg-terracottaDark text-white font-display font-semibold text-base px-6 py-3 rounded-full shadow-pill transition transform group-active:scale-95">
+            <span>🎁</span> Tap to Open Your Gift Box
+          </span>
+        </button>
+      </div>
+
+      <!-- Revealed Secret Birthday Coupon / Treat -->
+      <div id="gift-opened-state" class="hidden animate-pop-in">
+        <div class="bg-gradient-to-r from-warmGold/35 via-cream to-blush/40 rounded-2xl p-5 border border-warmGold">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-terracotta bg-white px-3 py-1 rounded-full shadow-sm mb-2">
+            🎟️ Official Birthday Voucher
+          </span>
+          <h3 class="font-display text-xl font-bold text-charcoal">
+            1x Free Birthday Treat & Chill Session!
+          </h3>
+          <p class="mt-1.5 text-sm text-charcoalSoft leading-relaxed">
+            Redeemable anytime by <strong class="text-charcoal">Sumit</strong> for coffee, cake, or an epic hangout—no expiration date, pawsitively guaranteed! 🧁☕
+          </p>
+          <button id="celebrate-more-btn" type="button" class="mt-4 inline-flex items-center gap-1.5 bg-white hover:bg-creamDark text-charcoal font-semibold text-xs px-4 py-2.5 rounded-full border border-warmGold shadow-sm transition active:scale-95">
+            <span>🐟</span> Toss More Cat Treats & Confetti!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MOBILE-FRIENDLY SHARE WISH BAR -->
+    <section class="pt-1">
+      <div class="bg-white/95 backdrop-blur-md rounded-[2rem] p-5 shadow-cozy border border-blush/80 flex flex-col gap-3">
+        <div class="text-center">
+          <p class="font-display text-base font-bold text-charcoal">Share the Birthday Love 💌</p>
+          <p class="text-xs text-charcoalSoft">Send this card to Sumit or share with friends on WhatsApp!</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Primary Web Share Button -->
+          <button id="share-wish-btn" type="button" class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 bg-terracotta hover:bg-terracottaDark text-white font-display font-semibold text-sm px-5 py-3 rounded-2xl shadow-pill transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/>
+            </svg>
+            <span>Share Wish</span>
+          </button>
+
+          <!-- Secondary Copy Wish / Link Button -->
+          <button id="copy-wish-btn" type="button" class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 bg-creamDark hover:bg-blush/50 text-charcoal font-display font-semibold text-sm px-5 py-3 rounded-2xl border border-warmGold/70 transition active:scale-95">
+            <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+            </svg>
+            <span>Copy Wish & Link</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-charcoalSoft/80 pt-2">
+      Crafted with 🐾 & warm wishes for Sumit’s special day
+    </footer>
+  </main>
+
+  <!-- Toast Notification (Replaces alert() cleanly) -->
+  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 w-[90%] max-w-sm">
+    <div class="bg-charcoal text-cream px-4 py-3 rounded-2xl shadow-xl flex items-center justify-center gap-2.5 text-sm font-medium text-center border border-warmGold/30">
+      <span id="toast-icon">🐾</span>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- Interactive Scripts -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ==========================================
+      // 1. AUDIO SYNTHESIZER (Tone.js - Gentle Purr & Chimes)
+      // ==========================================
+      let soundEnabled = true;
+      let audioStarted = false;
+
+      const soundToggleBtn = document.getElementById('sound-toggle');
+      const soundIcon = document.getElementById('sound-icon');
+      const soundLabel = document.getElementById('sound-label');
+
+      soundToggleBtn.addEventListener('click', async () => {
+        soundEnabled = !soundEnabled;
+        soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+        soundLabel.textContent = soundEnabled ? 'Sound On' : 'Muted';
+        if (soundEnabled && !audioStarted && window.Tone) {
+          try { await Tone.start(); audioStarted = true; } catch (e) {}
+        }
+      });
+
+      async function ensureAudio() {
+        if (!soundEnabled || !window.Tone) return false;
+        try {
+          if (!audioStarted) {
+            await Tone.start();
+            audioStarted = true;
+          }
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // Soft melodic meow/chime when petting the cat
+      async function playPurrMeow() {
+        if (!(await ensureAudio())) return;
+        const synth = new Tone.Synth({
+          oscillator: { type: 'sine' },
+          envelope: { attack: 0.08, decay: 0.2, sustain: 0.1, release: 0.4 }
+        }).toDestination();
+        synth.volume.value = -12;
+        const now = Tone.now();
+        synth.triggerAttackRelease('E5', '16n', now);
+        synth.triggerAttackRelease('G5', '8n', now + 0.09);
+      }
+
+      // Celebratory chime when blowing out candle or opening gift
+      async function playCelebrationChime() {
+        if (!(await ensureAudio())) return;
+        const poly = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'triangle' },
+          envelope: { attack: 0.03, decay: 0.25, sustain: 0.1, release: 0.6 }
+        }).toDestination();
+        poly.volume.value = -10;
+        const now = Tone.now();
+        poly.triggerAttackRelease(['C5', 'E5', 'G5'], '8n', now);
+        poly.triggerAttackRelease(['D5', 'F5', 'A5'], '8n', now + 0.14);
+        poly.triggerAttackRelease(['E5', 'G5', 'C6'], '4n', now + 0.28);
+      }
+
+      // ==========================================
+      // 2. CUSTOM CANVAS PARTICLE ENGINE (Paws, Fish, Hearts, Sparkles)
+      // ==========================================
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let animationId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const particleTypes = ['paw', 'heart', 'fish', 'sparkle'];
+      const particleColors = ['#E07A5F', '#F2A6C0', '#E09F3E', '#F2CC8F', '#81B29A'];
+
+      function createParticle(x, y) {
+        const angle = (Math.random() * Math.PI) - Math.PI; // Upward spread
+        const speed = 4 + Math.random() * 7;
+        return {
+          x: x,
+          y: y,
+          vx: (Math.random() - 0.5) * 9,
+          vy: -3 - Math.random() * 7,
+          gravity: 0.22 + Math.random() * 0.08,
+          size: 10 + Math.random() * 8,
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.15,
+          type: particleTypes[Math.floor(Math.random() * particleTypes.length)],
+          color: particleColors[Math.floor(Math.random() * particleColors.length)],
+          alpha: 1
+        };
+      }
+
+      function drawPaw(ctx, size, color) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.ellipse(0, size * 0.2, size * 0.42, size * 0.32, 0, 0, Math.PI * 2);
+        ctx.fill();
+        const toes = [
+          [-size * 0.42, -size * 0.2],
+          [-size * 0.15, -size * 0.38],
+          [size * 0.15, -size * 0.38],
+          [size * 0.42, -size * 0.2]
+        ];
+        toes.forEach(([tx, ty]) => {
+          ctx.beginPath();
+          ctx.arc(tx, ty, size * 0.16, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      function drawHeart(ctx, size, color) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const s = size * 0.5;
+        ctx.moveTo(0, s * 0.6);
+        ctx.bezierCurveTo(-s * 1.2, -s * 0.4, -s * 0.5, -s * 1.2, 0, -s * 0.4);
+        ctx.bezierCurveTo(s * 0.5, -s * 1.2, s * 1.2, -s * 0.4, 0, s * 0.6);
+        ctx.fill();
+      }
+
+      function drawFish(ctx, size, color) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, size * 0.55, size * 0.28, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-size * 0.45, 0);
+        ctx.lineTo(-size * 0.85, -size * 0.28);
+        ctx.lineTo(-size * 0.85, size * 0.28);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawSparkle(ctx, size, color) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const r = size * 0.55;
+        for (let i = 0; i < 4; i++) {
+          const angle = (i * Math.PI) / 2;
+          ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
+          ctx.lineTo(Math.cos(angle + Math.PI / 4) * (r * 0.28), Math.sin(angle + Math.PI / 4) * (r * 0.28));
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function renderParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.rotation += p.vRot;
+          p.alpha -= 0.011;
+
+          if (p.alpha <= 0 || p.y > canvas.height + 40) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+
+          if (p.type === 'paw') drawPaw(ctx, p.size, p.color);
+          else if (p.type === 'heart') drawHeart(ctx, p.size, p.color);
+          else if (p.type === 'fish') drawFish(ctx, p.size, p.color);
+          else drawSparkle(ctx, p.size, p.color);
+
+          ctx.restore();
+        }
+
+        if (particles.length > 0) {
+          animationId = requestAnimationFrame(renderParticles);
+        } else {
+          animationId = null;
+        }
+      }
+
+      function burstParticles(originX, originY, count = 32) {
+        for (let i = 0; i < count; i++) {
+          particles.push(createParticle(originX, originY));
+        }
+        if (!animationId) {
+          animationId = requestAnimationFrame(renderParticles);
+        }
+      }
+
+      // ==========================================
+      // 3. INTERACTIVE PETTING THE BIRTHDAY CAT
+      // ==========================================
+      const petCatArea = document.getElementById('pet-cat-area');
+      const petCatBtn = document.getElementById('pet-cat-btn');
+      const kittenSvg = document.getElementById('birthday-kitten-svg');
+      const eyesOpen = document.getElementById('cat-eyes-open');
+      const eyesHappy = document.getElementById('cat-eyes-happy');
+      const purrEmoji = document.getElementById('purr-emoji');
+      const purrText = document.getElementById('purr-text');
+
+      let petCount = 0;
+      let purrTimeout = null;
+
+      const purrMessages = [
+        'Purrrrr... Happy Birthday Sumit! 💛',
+        'Mrrrp! That’s the purr-fect spot! 🐾',
+        'Purr-level: Maximum Cozy! ✨',
+        'Kitten approves of Sumit’s big day! 🎉'
+      ];
+
+      function handlePetCat(e) {
+        petCount++;
+        playPurrMeow();
+
+        // Trigger happy eyes & purr vibration
+        eyesOpen.classList.add('hidden');
+        eyesHappy.classList.remove('hidden');
+        kittenSvg.classList.add('animate-purr');
+
+        purrEmoji.textContent = '😻';
+        purrText.textContent = purrMessages[(petCount - 1) % purrMessages.length];
+
+        // Burst particles from kitten position
+        const rect = kittenSvg.getBoundingClientRect();
+        burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+
+        clearTimeout(purrTimeout);
+        purrTimeout = setTimeout(() => {
+          eyesHappy.classList.add('hidden');
+          eyesOpen.classList.remove('hidden');
+          kittenSvg.classList.remove('animate-purr');
+        }, 1400);
+      }
+
+      petCatArea.addEventListener('click', handlePetCat);
+      petCatBtn.addEventListener('click', handlePetCat);
+
+      // ==========================================
+      // 4. INTERACTIVE BLOW OUT THE CANDLE
+      // ==========================================
+      const blowCandleBtn = document.getElementById('blow-candle-btn');
+      const candleFlame = document.getElementById('candle-flame');
+      const candleSmoke = document.getElementById('candle-smoke');
+      const cakeInstruction = document.getElementById('cake-instruction');
+      const relightBtn = document.getElementById('relight-btn');
+      let isCandleLit = true;
+
+      blowCandleBtn.addEventListener('click', () => {
+        if (!isCandleLit) return;
+        isCandleLit = false;
+
+        candleFlame.classList.add('hidden');
+        candleSmoke.classList.remove('hidden');
+        candleSmoke.classList.add('animate-smoke');
+
+        cakeInstruction.innerHTML = '🎉 <strong class="text-terracotta">Woohoo! Wish made!</strong> May all your birthday dreams come true, Sumit!';
+        relightBtn.classList.remove('hidden');
+
+        playCelebrationChime();
+        const rect = blowCandleBtn.getBoundingClientRect();
+        burstParticles(rect.left + rect.width / 2, rect.top + 40, 48);
+      });
+
+      relightBtn.addEventListener('click', () => {
+        isCandleLit = true;
+        candleSmoke.classList.add('hidden');
+        candleSmoke.classList.remove('animate-smoke');
+        candleFlame.classList.remove('hidden');
+        cakeInstruction.textContent = 'Close your eyes, make a wish, and tap the candle to blow it out!';
+        relightBtn.classList.add('hidden');
+      });
+
+      // ==========================================
+      // 5. INTERACTIVE GIFT BOX REVEAL
+      // ==========================================
+      const openGiftBtn = document.getElementById('open-gift-btn');
+      const giftClosedState = document.getElementById('gift-closed-state');
+      const giftOpenedState = document.getElementById('gift-opened-state');
+      const celebrateMoreBtn = document.getElementById('celebrate-more-btn');
+
+      openGiftBtn.addEventListener('click', () => {
+        giftClosedState.classList.add('hidden');
+        giftOpenedState.classList.remove('hidden');
+        playCelebrationChime();
+
+        const rect = giftOpenedState.getBoundingClientRect();
+        burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 52);
+      });
+
+      celebrateMoreBtn.addEventListener('click', () => {
+        playPurrMeow();
+        const rect = celebrateMoreBtn.getBoundingClientRect();
+        burstParticles(rect.left + rect.width / 2, rect.top, 40);
+      });
+
+      // ==========================================
+      // 6. SHARE WISH & COPY FALLBACK (Mobile Ready)
+      // ==========================================
+      const shareWishBtn = document.getElementById('share-wish-btn');
+      const copyWishBtn = document.getElementById('copy-wish-btn');
+      const toastEl = document.getElementById('toast-notification');
+      const toastIcon = document.getElementById('toast-icon');
+      const toastMsg = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(message, icon = '🐾') {
+        toastIcon.textContent = icon;
+        toastMsg.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-4');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-4');
+        }, 3000);
+      }
+
+      // Reliable iFrame-safe clipboard copy helper
+      function copyTextFallback(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, 99999);
+        let success = false;
+        try {
+          success = document.execCommand('copy');
+        } catch (err) {
+          success = false;
+        }
+        document.body.removeChild(textarea);
+        return success;
+      }
+
+      const shareTitle = 'Happy Birthday, Sumit! 🐾🎂';
+      const shareText = 'Happy Birthday, Sumit! 🐾🎂 Wishing you nine lives’ worth of happiness, cozy naps, and purr-fect adventures ahead! ✨';
+
+      function getSharePayload() {
+        const currentUrl = window.location.href;
+        const isValidHttpUrl = currentUrl.startsWith('http://') || currentUrl.startsWith('https://');
+        return {
+          title: shareTitle,
+          text: shareText,
+          url: isValidHttpUrl ? currentUrl : undefined
+        };
+      }
+
+      shareWishBtn.addEventListener('click', async () => {
+        const payload = getSharePayload();
+        if (navigator.share) {
+          try {
+            await navigator.share(payload);
+            showToast('Birthday wish shared! 🎉', '💌');
+            return;
+          } catch (err) {
+            // If user canceled share sheet, do nothing; otherwise fallback to copy
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        // Fallback if Web Share API isn't supported
+        const fullCopyText = payload.url ? `${shareText}\n${payload.url}` : shareText;
+        if (copyTextFallback(fullCopyText)) {
+          showToast('Wish copied! Ready to paste on WhatsApp 🐾', '📋');
+        } else {
+          showToast('Tap and hold the text to copy your wish!', '✨');
+        }
+      });
+
+      copyWishBtn.addEventListener('click', () => {
+        const payload = getSharePayload();
+        const fullCopyText = payload.url ? `${shareText}\n${payload.url}` : shareText;
+        if (copyTextFallback(fullCopyText)) {
+          showToast('Birthday wish & link copied! 🐾', '✅');
+        } else {
+          showToast('Unable to auto-copy—please copy manually.', '⚠️');
+        }
+      });
+
+      // Gentle welcome particle burst after initial load
+      setTimeout(() => {
+        burstParticles(window.innerWidth / 2, window.innerHeight * 0.32, 24);
+      }, 650);
+    });
+  </script>
+</body>
+</html>
+```
